@@ -38,9 +38,22 @@
 <section class="wrap" style="padding-top:24px; max-width:720px;">
   <div class="release reveal">
     <div class="release-head">
-      <h3>v2.3.1</h3>
+      <h3>v2.3.2</h3>
       <span class="date">December 20, 2026</span>
       <span class="badge">Latest</span>
+    </div>
+    <ul>
+      <li><b>Faster startup</b> — the integrity sweep no longer blocks the first window; the app paints immediately.</li>
+      <li><b>Lighter background checks</b> — the watchdog now verifies a rotating ~64 MB slice each cycle instead of re-hashing everything every 10 minutes.</li>
+      <li><b>DRAVIX AI engine branding</b> — the bundled CLI now shows the DRAVIX AI name, icon and version info everywhere (Task Manager, file properties).</li>
+      <li><b>Deeper protection</b> — the engine refuses to run under a debugger, verifies it was launched by the app, and the staged engine copy is hash-checked against the signed manifest on every launch.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.1</h3>
+      <span class="date">December 20, 2026</span>
     </div>
     <ul>
       <li><b>Chat reliability fix</b> — resolved an issue where messages could stay pending because the engine and the app disagreed on the state directory.</li>
