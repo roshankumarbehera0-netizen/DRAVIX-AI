@@ -41,7 +41,7 @@ public class MainActivity extends Activity {
     /** Verify the APK is signed with OUR release key — repackaged clones die here. */
     private boolean signatureOk() {
         try {
-            long flags = Build.VERSION.SDK_INT >= 28
+            int flags = Build.VERSION.SDK_INT >= 28
                     ? PackageManager.GET_SIGNING_CERTIFICATES
                     : PackageManager.GET_SIGNATURES;
             PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), flags);
