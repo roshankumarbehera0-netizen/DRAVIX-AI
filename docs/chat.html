@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRAVIX AI Chat — Try it in your browser</title>
+<meta name="description" content="Chat with DRAVIX AI directly in your browser — no install needed. Free demo powered by DRAVIX, or bring your own API key.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 3 3L22 7l-3-3"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt=""><span>DRAVIX <em>AI</em></span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="chat.html" class="active">Chat</a>
+      <a href="download.html">Download</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="download.html"><svg><use href="#i-download"/></svg>Get the app</a>
+  </div>
+</nav>
+
+<main class="wrap chat-page" style="max-width:none; padding:0;">
+  <div class="chat-scroll" id="chatScroll">
+    <div class="chat-inner" id="chatInner">
+      <div class="chat-empty" id="chatEmpty">
+        <img class="logo-big" src="assets/icon-256.png" alt="DRAVIX AI">
+        <h2>How can I help you code today?</h2>
+        <p>Free demo — powered by DRAVIX AI's own engine. No install, no signup. Add your own API key for unlimited use.</p>
+        <div class="chat-suggestions">
+          <button class="sug" data-q="Write a Python function that reads a CSV and prints the top 5 rows by a column">CSV top-5 in Python</button>
+          <button class="sug" data-q="Explain the difference between let and const in JavaScript with examples">let vs const in JS</button>
+          <button class="sug" data-q="Write a bash one-liner to find the largest files in a directory">Largest files bash</button>
+          <button class="sug" data-q="Debug this error: TypeError Cannot read properties of undefined">Debug TypeError</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-inputbar">
+    <div class="chat-input-inner">
+      <div class="chat-input-row">
+        <textarea id="chatInput" rows="1" placeholder="Ask DRAVIX AI anything… (Enter to send, Shift+Enter for newline)"></textarea>
+        <button class="chat-send" id="sendBtn" disabled><svg><use href="#i-send"/></svg></button>
+      </div>
+      <div class="chat-hint">
+        <span id="modeLabel">Free demo · DRAVIX engine · rate limited</span>
+        <span style="display:flex; gap:14px;">
+          <button id="newChatBtn"><svg><use href="#i-plus"/></svg>New chat</button>
+          <button id="keyBtn"><svg><use href="#i-key"/></svg>API key</button>
+        </span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- API key modal -->
+<div class="modal-back" id="keyModal">
+  <div class="modal">
+    <h3>Use your own API key</h3>
+    <p class="sub">Bring your own key for unlimited chat — runs directly from your browser, key never touches our servers.</p>
+    <div class="field">
+      <label>Provider</label>
+      <select id="provSelect">
+        <option value="">Free demo (built-in)</option>
+        <option value="openai">OpenAI</option>
+        <option value="anthropic">Anthropic</option>
+        <option value="groq">Groq</option>
+        <option value="custom">Custom (OpenAI-compatible)</option>
+      </select>
+    </div>
+    <div class="field" id="modelField" style="display:none;">
+      <label>Model <span style="text-transform:none; letter-spacing:0; color:var(--text-faint);">(optional)</span></label>
+      <input id="modelInput" type="text" placeholder="e.g. gpt-4o-mini, llama-3.3-70b-versatile">
+    </div>
+    <div class="field" id="baseField" style="display:none;">
+      <label>Base URL</label>
+      <input id="baseInput" type="text" placeholder="https://api.example.com/v1">
+    </div>
+    <div class="field" id="keyField" style="display:none;">
+      <label>API key</label>
+      <input id="keyInput" type="password" placeholder="sk-...">
+      <div class="key-status" id="keyStatus"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="clearKeyBtn"><svg><use href="#i-trash"/></svg>Clear</button>
+      <button class="btn btn-primary" id="saveKeyBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var API = "https://dravix-api.dravixai.workers.dev";
+  var LS_KEY = "dravix_chat_key";
+  var LS_MODEL = "dravix_chat_model";
+  var LS_BASE = "dravix_chat_base";
+
+  var chatScroll = document.getElementById("chatScroll");
+  var chatInner = document.getElementById("chatInner");
+  var chatEmpty = document.getElementById("chatEmpty");
+  var input = document.getElementById("chatInput");
+  var sendBtn = document.getElementById("sendBtn");
+  var modeLabel = document.getElementById("modeLabel");
+  var history = []; // {role, content}
+  var busy = false;
+
+  var cfg = loadCfg();
+
+  function loadCfg() {
+    try {
+      return {
+        provider: localStorage.getItem("dravix_prov") || "",
+        key: localStorage.getItem(LS_KEY) || "",
+        model: localStorage.getItem(LS_MODEL) || "",
+        base: localStorage.getItem(LS_BASE) || ""
+      };
+    } catch (e) { return { provider: "", key: "", model: "", base: "" }; }
+  }
+  function saveCfg() {
+    try {
+      localStorage.setItem("dravix_prov", cfg.provider);
+      localStorage.setItem(LS_KEY, cfg.key);
+      localStorage.setItem(LS_MODEL, cfg.model);
+      localStorage.setItem(LS_BASE, cfg.base);
+    } catch (e) {}
+    updateMode();
+  }
+  function updateMode() {
+    if (cfg.provider && cfg.key) {
+      modeLabel.textContent = "BYOK · " + cfg.provider.toUpperCase() + (cfg.model ? " · " + cfg.model : "");
+    } else {
+      modeLabel.textContent = "Free demo · DRAVIX engine · rate limited";
+    }
+  }
+
+  /* ---------- rendering ---------- */
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // minimal markdown: code blocks, inline code, bold, lists, headers, links
+  function md(src) {
+    var codeBlocks = [];
+    var s = src.replace(/```(\w*)\n?([\s\S]*?)```/g, function (_, lang, code) {
+      codeBlocks.push("<pre><code>" + esc(code.replace(/\n$/, "")) + "</code></pre>");
+      return "\u0000" + (codeBlocks.length - 1) + "\u0000";
+    });
+    s = esc(s);
+    s = s.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/^### (.+)$/gm, "<h3>$1</h3>");
+    s = s.replace(/^## (.+)$/gm, "<h2>$1</h2>");
+    s = s.replace(/^# (.+)$/gm, "<h1>$1</h1>");
+    s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:var(--accent-3)">$1</a>');
+    // lists
+    s = s.replace(/(^|\n)((?:\s*[-*] .+\n?)+)/g, function (m, pre, block) {
+      var items = block.trim().split("\n").map(function (l) {
+        return "<li>" + l.replace(/^\s*[-*] /, "") + "</li>";
+      }).join("");
+      return pre + "<ul>" + items + "</ul>";
+    });
+    s = s.replace(/(^|\n)((?:\s*\d+\. .+\n?)+)/g, function (m, pre, block) {
+      var items = block.trim().split("\n").map(function (l) {
+        return "<li>" + l.replace(/^\s*\d+\. /, "") + "</li>";
+      }).join("");
+      return pre + "<ol>" + items + "</ol>";
+    });
+    // paragraphs
+    s = s.split(/\n{2,}/).map(function (p) {
+      p = p.trim();
+      if (!p) return "";
+      if (/^<(ul|ol|h\d|pre)/.test(p)) return p;
+      return "<p>" + p.replace(/\n/g, "<br>") + "</p>";
+    }).join("");
+    // restore code blocks
+    s = s.replace(/\u0000(\d+)\u0000/g, function (_, i) { return codeBlocks[+i]; });
+    return s;
+  }
+
+  function addMsg(role, content, meta) {
+    if (chatEmpty && chatEmpty.parentNode) chatEmpty.parentNode.removeChild(chatEmpty);
+    var div = document.createElement("div");
+    div.className = "msg " + role;
+    var avatar = role === "user" ? "You" : "D";
+    div.innerHTML =
+      '<div class="avatar">' + avatar + '</div>' +
+      '<div class="bubble">' + (role === "ai" ? md(content) : esc(content).replace(/\n/g, "<br>")) +
+      (meta ? '<div class="meta">' + esc(meta) + '</div>' : "") +
+      '</div>';
+    chatInner.appendChild(div);
+    scrollBottom();
+    return div;
+  }
+
+  function addTyping() {
+    var div = document.createElement("div");
+    div.className = "msg ai";
+    div.id = "typingMsg";
+    div.innerHTML = '<div class="avatar">D</div><div class="bubble"><div class="typing"><i></i><i></i><i></i></div></div>';
+    chatInner.appendChild(div);
+    scrollBottom();
+    return div;
+  }
+
+  function scrollBottom() {
+    requestAnimationFrame(function () {
+      chatScroll.scrollTop = chatScroll.scrollHeight;
+    });
+  }
+
+  /* ---------- providers ---------- */
+  function callFreeApi(messages) {
+    return fetch(API + "/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: messages })
+    }).then(function (r) {
+      return r.json().then(function (d) {
+        if (!r.ok) {
+          var err = new Error(d.message || d.error || "API error " + r.status);
+          err.status = r.status;
+          throw err;
+        }
+        return d.reply || "";
+      });
+    });
+  }
+
+  function callOpenAICompat(base, key, model, messages) {
+    var url = base.replace(/\/+$/, "") + "/chat/completions";
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+      body: JSON.stringify({ model: model, messages: messages, temperature: 0.6, max_tokens: 1200 })
+    }).then(function (r) {
+      return r.json().then(function (d) {
+        if (!r.ok) throw new Error(d.error?.message || d.error || "HTTP " + r.status);
+        return d.choices?.[0]?.message?.content || "";
+      });
+    });
+  }
+
+  function callAnthropic(key, model, messages, system) {
+    var url = "https://api.anthropic.com/v1/messages";
+    var body = {
+      model: model,
+      max_tokens: 1200,
+      system: system,
+      messages: messages.filter(function (m) { return m.role !== "system"; })
+    };
+    return fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().then(function (d) {
+        if (!r.ok) throw new Error(d.error?.message || "HTTP " + r.status);
+        return (d.content || []).map(function (b) { return b.text || ""; }).join("");
+      });
+    });
+  }
+
+  var PROVIDER_DEFAULTS = {
+    openai: { model: "gpt-4o-mini", base: "https://api.openai.com/v1" },
+    anthropic: { model: "claude-3-5-haiku-latest", base: "" },
+    groq: { model: "llama-3.3-70b-versatile", base: "https://api.groq.com/openai/v1" },
+    custom: { model: "", base: "" }
+  };
+
+  function getReply(messages) {
+    if (cfg.provider && cfg.key) {
+      var p = cfg.provider;
+      var model = cfg.model || PROVIDER_DEFAULTS[p]?.model || "";
+      if (p === "anthropic") return callAnthropic(cfg.key, model, messages, SYSTEM_TXT);
+      var base = cfg.base || PROVIDER_DEFAULTS[p]?.base || "";
+      if (!base) return Promise.reject(new Error("Base URL required for custom provider"));
+      return callOpenAICompat(base, cfg.key, model, messages);
+    }
+    return callFreeApi(messages);
+  }
+
+  var SYSTEM_TXT = "You are DRAVIX AI — a sharp, concise coding assistant. Be direct and practical. Use markdown code blocks for code.";
+
+  /* ---------- chat flow ---------- */
+  function send(text) {
+    text = (text || "").trim();
+    if (!text || busy) return;
+    busy = true;
+    sendBtn.disabled = true;
+    input.value = "";
+    autoGrow();
+
+    history.push({ role: "user", content: text });
+    addMsg("user", text);
+
+    var typing = addTyping();
+
+    getReply(history.slice(-30)).then(function (reply) {
+      typing.remove();
+      history.push({ role: "assistant", content: reply });
+      addMsg("ai", reply, cfg.provider ? cfg.model || cfg.provider : "dravix-engine · free demo");
+    }).catch(function (err) {
+      typing.remove();
+      var msg = err.message || "Something went wrong";
+      if (err.status === 429) msg = "Daily free limit reached — add your own API key for unlimited use.";
+      addMsg("ai", "⚠ " + msg, "error");
+      // drop the failed user turn so retry works cleanly
+      history.pop();
+    }).finally(function () {
+      busy = false;
+      sendBtn.disabled = false;
+      input.focus();
+    });
+  }
+
+  /* ---------- input ---------- */
+  function autoGrow() {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 160) + "px";
+    sendBtn.disabled = !input.value.trim() || busy;
+  }
+  input.addEventListener("input", autoGrow);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input.value); }
+  });
+  sendBtn.addEventListener("click", function () { send(input.value); });
+
+  document.querySelectorAll(".sug").forEach(function (b) {
+    b.addEventListener("click", function () { send(b.dataset.q); });
+  });
+
+  document.getElementById("newChatBtn").addEventListener("click", function () {
+    history = [];
+    chatInner.innerHTML = "";
+    chatInner.appendChild(chatEmpty);
+    input.value = "";
+    autoGrow();
+    input.focus();
+  });
+
+  /* ---------- key modal ---------- */
+  var modal = document.getElementById("keyModal");
+  document.getElementById("keyBtn").addEventListener("click", function () {
+    // populate fields
+    document.getElementById("provSelect").value = cfg.provider;
+    document.getElementById("modelInput").value = cfg.model;
+    document.getElementById("baseInput").value = cfg.base;
+    document.getElementById("keyInput").value = cfg.key;
+    document.getElementById("keyStatus").textContent = "";
+    toggleFields();
+    modal.classList.add("open");
+  });
+  modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") modal.classList.remove("open"); });
+
+  function toggleFields() {
+    var p = document.getElementById("provSelect").value;
+    document.getElementById("modelField").style.display = p ? "block" : "none";
+    document.getElementById("baseField").style.display = p === "custom" ? "block" : "none";
+    document.getElementById("keyField").style.display = p ? "block" : "none";
+    // prefill model placeholder
+    var ph = PROVIDER_DEFAULTS[p]?.model;
+    document.getElementById("modelInput").placeholder = ph ? ph + " (default)" : "model name";
+  }
+  document.getElementById("provSelect").addEventListener("change", toggleFields);
+
+  document.getElementById("saveKeyBtn").addEventListener("click", function () {
+    cfg.provider = document.getElementById("provSelect").value;
+    cfg.key = document.getElementById("keyInput").value.trim();
+    cfg.model = document.getElementById("modelInput").value.trim();
+    cfg.base = document.getElementById("baseInput").value.trim();
+    saveCfg();
+    modal.classList.remove("open");
+  });
+
+  document.getElementById("clearKeyBtn").addEventListener("click", function () {
+    cfg = { provider: "", key: "", model: "", base: "" };
+    saveCfg();
+    modal.classList.remove("open");
+  });
+
+  updateMode();
+  input.focus();
+})();
+</script>
+</body>
+</html>
