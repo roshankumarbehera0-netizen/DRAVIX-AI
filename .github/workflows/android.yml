@@ -25,13 +25,23 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Build debug APK
-        working-directory: android
-        run: gradle assembleDebug --stacktrace
+      - name: Decode release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.DRAVIX_KEYSTORE_BASE64 }}
+        run: echo "$KEYSTORE_BASE64" | base64 -d > android/app/dravix-release.keystore
 
-      - name: Upload APK artifact
+      - name: Build release APK (obfuscated + signed)
+        working-directory: android
+        env:
+          DRAVIX_KEYSTORE_PATH: app/dravix-release.keystore
+          DRAVIX_STORE_PASSWORD: ${{ secrets.DRAVIX_STORE_PASSWORD }}
+          DRAVIX_KEY_ALIAS: ${{ secrets.DRAVIX_KEY_ALIAS }}
+          DRAVIX_KEY_PASSWORD: ${{ secrets.DRAVIX_KEY_PASSWORD }}
+        run: gradle assembleRelease --stacktrace
+
+      - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
-          name: dravix-ai-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: dravix-ai-apk-release
+          path: android/app/build/outputs/apk/release/app-release.apk
           retention-days: 30

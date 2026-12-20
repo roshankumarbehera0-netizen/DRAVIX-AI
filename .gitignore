@@ -1,0 +1,5 @@
+# signing secrets — NEVER commit
+*.keystore
+keystore.properties
+node_modules/
+.wrangler/
