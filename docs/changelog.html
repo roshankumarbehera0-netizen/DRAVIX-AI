@@ -38,9 +38,22 @@
 <section class="wrap" style="padding-top:24px; max-width:720px;">
   <div class="release reveal">
     <div class="release-head">
-      <h3>v2.3.19</h3>
+      <h3>v3.0.0</h3>
       <span class="date">December 20, 2026</span>
       <span class="badge">Latest</span>
+    </div>
+    <ul>
+      <li><b>In-app upgrade tile</b> — when an update is ready, a prominent card appears in the bottom-right corner. One click downloads nothing extra (the installer is already verified) — the app closes, updates and relaunches itself.</li>
+      <li><b>Hardened login gate</b> — brute-force lockout (progressive delays after repeated failures), login window blocked from screenshots/screen capture, and extra launch-flag refusals (debugger, web-security bypass, extension loading).</li>
+      <li><b>Professional login screen</b> — cleaner, mature dark theme with restrained styling.</li>
+      <li>WARP auto-connect on launch, auto-disconnect on quit, and the Usage reset toggle — all unchanged and verified.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.19</h3>
+      <span class="date">December 20, 2026</span>
     </div>
     <ul>
       <li><b>Announcement feed fix</b> — banner now reads announcement.json straight from the repo (raw.githubusercontent.com), so every push reaches all apps instantly without a site deploy.</li>
