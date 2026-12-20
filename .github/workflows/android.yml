@@ -33,7 +33,7 @@ jobs:
       - name: Build release APK (obfuscated + signed)
         working-directory: android
         env:
-          DRAVIX_KEYSTORE_PATH: app/dravix-release.keystore
+          DRAVIX_KEYSTORE_PATH: dravix-release.keystore
           DRAVIX_STORE_PASSWORD: ${{ secrets.DRAVIX_STORE_PASSWORD }}
           DRAVIX_KEY_ALIAS: ${{ secrets.DRAVIX_KEY_ALIAS }}
           DRAVIX_KEY_PASSWORD: ${{ secrets.DRAVIX_KEY_PASSWORD }}
