@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRAVIX AI — Send Announcement</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Inter, sans-serif; background: #0d0d10; color: #e8e8ec; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .card { width: 100%; max-width: 640px; background: #16161a; border: 1px solid #2a2a32; border-radius: 14px; padding: 28px; }
+  h1 { font-size: 20px; font-weight: 650; margin-bottom: 4px; }
+  .sub { color: #8a8a95; font-size: 13px; margin-bottom: 22px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: #b8b8c2; margin: 14px 0 6px; text-transform: uppercase; letter-spacing: .04em; }
+  input[type=text], textarea { width: 100%; background: #0d0d10; border: 1px solid #2a2a32; border-radius: 8px; color: #e8e8ec; font-size: 14px; padding: 10px 12px; font-family: inherit; }
+  textarea { min-height: 140px; resize: vertical; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 13px; }
+  input:focus, textarea:focus { outline: none; border-color: #6ea8fe; }
+  .row { display: flex; gap: 12px; }
+  .row > div { flex: 1; }
+  .hint { font-size: 12px; color: #6a6a75; margin-top: 6px; }
+  .tags { font-size: 12px; color: #6a6a75; margin-top: 6px; }
+  .tags code { background: #0d0d10; padding: 1px 5px; border-radius: 4px; color: #9ecbff; }
+  button { margin-top: 22px; width: 100%; padding: 12px; border: none; border-radius: 9px; background: #6ea8fe; color: #0b0f14; font-size: 14px; font-weight: 650; cursor: pointer; }
+  button:hover { background: #8abaff; }
+  #out { margin-top: 18px; display: none; }
+  #out.show { display: block; }
+  #json { width: 100%; min-height: 120px; background: #0d0d10; border: 1px solid #2a2a32; border-radius: 8px; color: #b8f5c8; font-family: ui-monospace, Consolas, monospace; font-size: 12px; padding: 12px; white-space: pre; }
+  .steps { margin-top: 14px; font-size: 13px; color: #8a8a95; line-height: 1.7; }
+  .steps b { color: #e8e8ec; }
+  .steps a { color: #6ea8fe; }
+  #status { margin-top: 10px; font-size: 13px; min-height: 18px; }
+  #status.ok { color: #7ee2a8; }
+  #status.err { color: #ff8a8a; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>DRAVIX AI — Announcement</h1>
+  <div class="sub">Broadcast a message to every DRAVIX AI desktop app. Appears at the top of the app within ~5 minutes.</div>
+
+  <div class="row">
+    <div>
+      <label for="title">Title</label>
+      <input type="text" id="title" placeholder="e.g. Scheduled maintenance" maxlength="120">
+    </div>
+    <div>
+      <label for="id">Message ID</label>
+      <input type="text" id="id" placeholder="auto">
+      <div class="hint">Same ID = users who dismissed it won't see it again. Change ID for a new broadcast.</div>
+    </div>
+  </div>
+
+  <label for="body">Message (HTML allowed)</label>
+  <textarea id="body" placeholder="Hello everyone! &lt;b&gt;v2.4.0&lt;/b&gt; is out — &lt;a href=&quot;https://...&quot;&gt;download here&lt;/a&gt;"></textarea>
+  <div class="tags">Allowed tags: <code>b strong i em u s a br p div span ul ol li h1-h4 blockquote code pre</code> — links must be http(s). Scripts are stripped automatically.</div>
+
+  <button id="gen">Generate announcement.json</button>
+  <div id="status"></div>
+
+  <div id="out">
+    <label>announcement.json — paste this into the repo</label>
+    <textarea id="json" readonly></textarea>
+    <div class="steps">
+      <b>To publish:</b><br>
+      1. Open <a href="https://github.com/roshankumarbehera0-netizen/DRAVIX-AI/edit/main/docs/announcement.json" target="_blank" rel="noopener">announcement.json on GitHub</a><br>
+      2. Paste the JSON above, commit directly to <code>main</code><br>
+      3. All apps pick it up within ~5 minutes (or on next launch)<br><br>
+      <b>To clear:</b> set <code>id</code>, <code>title</code> and <code>body</code> back to empty strings.
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+$("id").value = "ann-" + Date.now().toString(36);
+
+$("gen").addEventListener("click", () => {
+  const title = $("title").value.trim();
+  const body = $("body").value;
+  const id = $("id").value.trim() || ("ann-" + Date.now().toString(36));
+  if (!title || !body.trim()) {
+    $("status").className = "err";
+    $("status").textContent = "Title and message are required.";
+    return;
+  }
+  const payload = { id, title, body, ts: new Date().toISOString() };
+  $("json").value = JSON.stringify(payload, null, 2);
+  $("out").classList.add("show");
+  $("status").className = "ok";
+  $("status").textContent = "Done — copy the JSON and publish it (steps below).";
+});
+</script>
+</body>
+</html>
