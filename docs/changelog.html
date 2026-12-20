@@ -38,9 +38,141 @@
 <section class="wrap" style="padding-top:24px; max-width:720px;">
   <div class="release reveal">
     <div class="release-head">
-      <h3>v2.3.2</h3>
+      <h3>v2.3.16</h3>
       <span class="date">December 20, 2026</span>
       <span class="badge">Latest</span>
+    </div>
+    <ul>
+      <li><b>Real WARP bundling</b> — the official Cloudflare WARP client MSI ships inside the installer; first connect silently installs it, app launch auto-connects, app close disconnects (supersedes v2.3.15 placeholder).</li>
+      <li><b>Usage reset pill toggles WARP</b> — clicking connects WARP when down and disconnects when up; falls back to the server-side usage reset off-desktop.</li>
+      <li><b>Voice dictation improvements</b> — voice-activity gating drops silent/noise segments before transcription (no more hallucinated text), plus an optional free-tier Groq Whisper API path via DRAVIX_STT_GROQ_API_KEY for higher accuracy.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.15</h3>
+      <span class="date">December 20, 2026</span>
+    </div>
+    <ul>
+      <li><b>WARP bundled with installer</b> — Cloudflare WARP is now included in the setup, auto-connects on app launch, and disconnects on app close.</li>
+      <li><b>Usage reset button reverted</b> — back to original "Usage reset" label; resets usage limits and toggles WARP connection automatically.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.14</h3>
+      <span class="date">December 20, 2026</span>
+    </div>
+    <ul>
+      <li><b>WARP/Tor IP rotation UI</b> — bottom-left "Change IP" button displays egress mode and current IP (superseded by v2.3.15).</li>
+      <li><b>Hot-fix: invalid model alias replacement</b> — request bodies containing broken gateway aliases are replaced with working models.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.11</h3>
+      <span class="date">December 20, 2026</span>
+    </div>
+    <ul>
+      <li><b>Invalid model fallback expanded</b> — when a model alias fails, the request now retries with both the original stripped id (removing <code>:classic</code>) and a reliable fallback model (<code>gpt-4o-mini</code>), and provider fallback works on every inference endpoint, not only chat completions.</li>
+      <li><b>DeepSeek compatibility</b> — free models that the gateway incorrectly maps to broken aliases now recover silently.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.10</h3>
+      <span class="date">December 20, 2026</span>
+    </div>
+    <ul>
+      <li><b>Invalid model alias auto-retry</b> — when the gateway reports a retired upstream alias ("Invalid model or alias"), the request is automatically retried with a working sibling model on every inference endpoint — chat completions, responses, and messages — so sessions no longer fail on a single broken model.</li>
+      <li><b>All inference 400s inspected</b> — error buffering now covers every <code>/inference/</code> route, not only chat completions.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.9</h3>
+      <span class="date">December 20, 2026</span>
+    </div>
+    <ul>
+      <li><b>Invalid model alias auto-recovery</b> — a 400 "Invalid model or alias" from the gateway (for example a retired upstream alias like <code>openai/gpt-6-luna:classic</code>) now transparently reroutes to the fallback provider instead of showing an error, on every message including the first.</li>
+      <li><b>400 error inspection</b> — chat-completions error bodies are buffered and inspected, same as 429 quota responses.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.8</h3>
+      <span class="date">December 20, 2026</span>
+    </div>
+    <ul>
+      <li><b>Proxy rotation fixed</b> — rotating proxies now activate only during rate-limit cooldowns instead of routing every request, restoring normal response speed.</li>
+      <li><b>Invalid model alias fix</b> — stale <code>provider/model:classic</code> references are normalized automatically; colon-containing model IDs are untouched.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.7</h3>
+      <span class="date">December 20, 2026</span>
+    </div>
+    <ul>
+      <li>Superseded by v2.3.8 — proxy routing was too aggressive and is now cooldown-only.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.6</h3>
+      <span class="date">December 20, 2026</span>
+    </div>
+    <ul>
+      <li><b>All models restored</b> — the full models.dev catalog is back: DeepSeek, NeoMotron, and every other provider model are selectable again.</li>
+      <li><b>Custom provider system restored</b> — v2.3.5's removal is reverted; built-in and configured providers work as before.</li>
+      <li><b>ChatGPT fallback models restored</b> — gpt-6-luna / gpt-5.6-luna series re-enabled for ChatGPT sign-in.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.5</h3>
+      <span class="date">December 20, 2026</span>
+    </div>
+    <ul>
+      <li>Superseded by v2.3.6 — the provider removal was reverted.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.4</h3>
+      <span class="date">December 20, 2026</span>
+    </div>
+    <ul>
+      <li><b>Model fix</b> — removed deprecated gpt-6-luna models from the ChatGPT provider; resolves "Invalid model or alias" errors.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.3</h3>
+      <span class="date">December 20, 2026</span>
+    </div>
+    <ul>
+      <li><b>Complete DRAVIX rename</b> — every remaining LarpCode reference is gone: app identity, engine variables, settings files, shortcuts, installer and docs all say DRAVIX now.</li>
+      <li><b>Automatic migration</b> — your existing profile, sessions and settings move to the new names on first launch; nothing is lost.</li>
+      <li><b>Backward compatible</b> — scripts and tools still using the old LARPCODE_* environment variables keep working.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.2</h3>
+      <span class="date">December 20, 2026</span>
     </div>
     <ul>
       <li><b>Faster startup</b> — the integrity sweep no longer blocks the first window; the app paints immediately.</li>
