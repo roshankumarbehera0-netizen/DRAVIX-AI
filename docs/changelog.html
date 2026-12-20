@@ -38,9 +38,22 @@
 <section class="wrap" style="padding-top:24px; max-width:720px;">
   <div class="release reveal">
     <div class="release-head">
-      <h3>v3.0.0</h3>
+      <h3>v3.0.1</h3>
       <span class="date">December 20, 2026</span>
       <span class="badge">Latest</span>
+    </div>
+    <ul>
+      <li><b>Auth server fix</b> — WARP no longer carries login traffic. If the tunnel was up, it's dropped before the login page and restored right after authentication, so VPN egress can't break sign-in.</li>
+      <li><b>Auth auto-retry</b> — one silent retry on transient network failures instead of an instant error.</li>
+      <li><b>Integrity gate before login</b> — the file-integrity sweep now completes before the login page appears, closing the window where a patched build could show a fake login form.</li>
+      <li><b>Extra anti-tamper</b> — refuses <code>--no-sandbox</code>/<code>--disable-gpu-sandbox</code> launch flags, detaches any injected debugger every 2s, blocks Electron logging env vars.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v3.0.0</h3>
+      <span class="date">December 20, 2026</span>
     </div>
     <ul>
       <li><b>In-app upgrade tile</b> — when an update is ready, a prominent card appears in the bottom-right corner. One click downloads nothing extra (the installer is already verified) — the app closes, updates and relaunches itself.</li>
