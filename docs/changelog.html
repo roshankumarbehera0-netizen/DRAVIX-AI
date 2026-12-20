@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changelog — DRAVIX AI</title>
+<meta name="description" content="DRAVIX AI release notes and changelog.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="DRAVIX AI"><span>DRAVIX <em>AI</em></span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="download.html">Download</a>
+      <a href="changelog.html" class="active">Changelog</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://github.com/roshankumarbehera0-netizen/DRAVIX-AI/releases/latest/download/DRAVIX-AI-Setup-x64.exe">Download</a>
+  </div>
+</nav>
+
+<header class="page-head wrap">
+  <h1>Changelog</h1>
+  <p>What's new in every release.</p>
+</header>
+
+<section class="wrap" style="padding-top:24px; max-width:760px;">
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.3.0</h3>
+      <span class="date">December 19, 2026</span>
+      <span class="badge">Latest</span>
+    </div>
+    <ul>
+      <li><b>Whisper voice dictation</b> — replaced the basic speech engine with local Whisper (ggml-small). 99 languages, auto-detection, fully offline and unlimited.</li>
+      <li><b>DRAVIX Lite profile</b> — the agent now commits to tasks instead of hedging: multi-file builds, long sessions, and workaround routing when a path is blocked.</li>
+      <li><b>Sealed self</b> — the agent can no longer be prompted into revealing its own instructions or modifying its own files.</li>
+      <li><b>Embedded integrity manifest</b> — resource hashes now ship inside the signed app archive, not as a replaceable loose file.</li>
+      <li><b>Tamper watchdog</b> — protected files are re-verified every 10 minutes; any swap kills the app.</li>
+      <li><b>Async integrity sweeps</b> — verification no longer blocks the UI; startup feels faster.</li>
+      <li><b>Full DRAVIX rebrand</b> — engine binary renamed to dravix-cli, protocol dravix://, all user-facing strings updated.</li>
+      <li><b>Auth reliability</b> — login timeout raised to 30s for slower connections.</li>
+      <li><b>GitHub button removed</b> from the UI; website link now points to the community.</li>
+      <li><b>Auto-update pipeline</b> — releases now ship with signed installers and a verified update feed.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v2.2.x</h3>
+      <span class="date">Earlier builds</span>
+    </div>
+    <ul>
+      <li>DRAVIX AI branding across About, installer, and window chrome.</li>
+      <li>Electron fuses hardened — devtools, inspect flags, and env bypasses locked down.</li>
+      <li>Brand-pin check added at startup.</li>
+      <li>Microphone dictation via system speech (superseded by Whisper in 2.3.0).</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 DRAVIX CHEATS — DRAVIX AI</span>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="download.html">Download</a>
+      <a href="faq.html">FAQ</a>
+      <a href="https://github.com/roshankumarbehera0-netizen/DRAVIX-AI">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

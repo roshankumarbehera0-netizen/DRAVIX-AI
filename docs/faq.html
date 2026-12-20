@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — DRAVIX AI</title>
+<meta name="description" content="Frequently asked questions about DRAVIX AI.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="DRAVIX AI"><span>DRAVIX <em>AI</em></span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="download.html">Download</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="faq.html" class="active">FAQ</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://github.com/roshankumarbehera0-netizen/DRAVIX-AI/releases/latest/download/DRAVIX-AI-Setup-x64.exe">Download</a>
+  </div>
+</nav>
+
+<header class="page-head wrap">
+  <h1>Frequently asked questions</h1>
+  <p>Everything you need to know before installing.</p>
+</header>
+
+<section class="wrap" style="padding-top:24px; max-width:760px;">
+  <details class="reveal" open>
+    <summary>Is DRAVIX AI really free?</summary>
+    <p>Yes — the app itself is free with no account required for local use. Cloud model providers (like your own API keys) are billed by those providers, not by us.</p>
+  </details>
+  <details class="reveal">
+    <summary>Does it work offline?</summary>
+    <p>Mostly. Voice dictation (Whisper) runs fully offline, and you can plug in local models. Cloud AI providers obviously need internet — your choice which backend to use.</p>
+  </details>
+  <details class="reveal">
+    <summary>Which AI models can I use?</summary>
+    <p>DRAVIX AI is model-agnostic. Add API keys for supported providers in Settings, or point it at a local model server (Ollama, LM Studio, etc.). The agent layer is the same either way.</p>
+  </details>
+  <details class="reveal">
+    <summary>How does voice dictation work?</summary>
+    <p>Click the mic, speak naturally — audio is captured at 16 kHz and transcribed locally by Whisper (ggml-small, bundled in the installer). It auto-detects your language among 99 supported ones. No cloud, no limits.</p>
+  </details>
+  <details class="reveal">
+    <summary>How do updates work?</summary>
+    <p>DRAVIX AI checks for new versions automatically. When one is available you'll get an "Install version X?" prompt — click Install and it downloads, verifies, and relaunches silently. You can also grab the latest installer anytime from the Download page.</p>
+  </details>
+  <details class="reveal">
+    <summary>Where does my data go?</summary>
+    <p>Project files and prompts stay on your machine. The optional auth server only handles sign-in — your code is never uploaded. Local models keep everything 100% offline.</p>
+  </details>
+  <details class="reveal">
+    <summary>macOS / Linux support?</summary>
+    <p>Windows is available now. macOS and Linux builds are in the pipeline — watch the Download page or the GitHub repo for announcements.</p>
+  </details>
+  <details class="reveal">
+    <summary>Is it safe to install?</summary>
+    <p>Every release is code-signed and SHA-256 hashed — the hash is published on the Download page. The installer is built from scratch on our pipeline; no bundled third-party installers beyond documented dependencies.</p>
+  </details>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 DRAVIX CHEATS — DRAVIX AI</span>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="download.html">Download</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="https://github.com/roshankumarbehera0-netizen/DRAVIX-AI">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
