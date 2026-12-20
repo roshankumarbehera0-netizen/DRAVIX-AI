@@ -38,9 +38,21 @@
 <section class="wrap" style="padding-top:24px; max-width:720px;">
   <div class="release reveal">
     <div class="release-head">
+      <h3>v2.3.1</h3>
+      <span class="date">December 20, 2026</span>
+      <span class="badge">Latest</span>
+    </div>
+    <ul>
+      <li><b>Chat reliability fix</b> — resolved an issue where messages could stay pending because the engine and the app disagreed on the state directory.</li>
+      <li><b>Automatic data migration</b> — existing sessions, settings, and history move to the new location on first launch; nothing is lost.</li>
+      <li><b>Faster integrity checks</b> — duplicate hashing removed and verification runs off the UI thread.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
       <h3>v2.3.0</h3>
       <span class="date">December 19, 2026</span>
-      <span class="badge">Latest</span>
     </div>
     <ul>
       <li><b>Whisper voice dictation</b> — replaced the basic speech engine with local Whisper (ggml-small). 99 languages, auto-detection, fully offline and unlimited.</li>
