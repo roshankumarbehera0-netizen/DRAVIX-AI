@@ -10,16 +10,22 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  </defs>
+</svg>
+
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img src="assets/icon.png" alt="DRAVIX AI"><span>DRAVIX <em>AI</em></span></a>
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt=""><span>DRAVIX <em>AI</em></span></a>
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="download.html">Download</a>
       <a href="changelog.html" class="active">Changelog</a>
       <a href="faq.html">FAQ</a>
     </div>
-    <a class="btn btn-primary btn-sm" href="https://github.com/roshankumarbehera0-netizen/DRAVIX-AI/releases/latest/download/DRAVIX-AI-Setup-x64.exe">Download</a>
+    <a class="btn btn-primary btn-sm" href="https://github.com/roshankumarbehera0-netizen/DRAVIX-AI/releases/latest/download/DRAVIX-AI-Setup-x64.exe"><svg><use href="#i-download"/></svg>Download</a>
   </div>
 </nav>
 
@@ -28,7 +34,7 @@
   <p>What's new in every release.</p>
 </header>
 
-<section class="wrap" style="padding-top:24px; max-width:760px;">
+<section class="wrap" style="padding-top:24px; max-width:720px;">
   <div class="release reveal">
     <div class="release-head">
       <h3>v2.3.0</h3>
@@ -44,7 +50,6 @@
       <li><b>Async integrity sweeps</b> — verification no longer blocks the UI; startup feels faster.</li>
       <li><b>Full DRAVIX rebrand</b> — engine binary renamed to dravix-cli, protocol dravix://, all user-facing strings updated.</li>
       <li><b>Auth reliability</b> — login timeout raised to 30s for slower connections.</li>
-      <li><b>GitHub button removed</b> from the UI; website link now points to the community.</li>
       <li><b>Auto-update pipeline</b> — releases now ship with signed installers and a verified update feed.</li>
     </ul>
   </div>

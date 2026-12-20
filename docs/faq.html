@@ -10,16 +10,23 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  </defs>
+</svg>
+
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img src="assets/icon.png" alt="DRAVIX AI"><span>DRAVIX <em>AI</em></span></a>
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt=""><span>DRAVIX <em>AI</em></span></a>
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="download.html">Download</a>
       <a href="changelog.html">Changelog</a>
       <a href="faq.html" class="active">FAQ</a>
     </div>
-    <a class="btn btn-primary btn-sm" href="https://github.com/roshankumarbehera0-netizen/DRAVIX-AI/releases/latest/download/DRAVIX-AI-Setup-x64.exe">Download</a>
+    <a class="btn btn-primary btn-sm" href="https://github.com/roshankumarbehera0-netizen/DRAVIX-AI/releases/latest/download/DRAVIX-AI-Setup-x64.exe"><svg><use href="#i-download"/></svg>Download</a>
   </div>
 </nav>
 
@@ -28,38 +35,38 @@
   <p>Everything you need to know before installing.</p>
 </header>
 
-<section class="wrap" style="padding-top:24px; max-width:760px;">
+<section class="wrap" style="padding-top:24px; max-width:720px;">
   <details class="reveal" open>
-    <summary>Is DRAVIX AI really free?</summary>
-    <p>Yes — the app itself is free with no account required for local use. Cloud model providers (like your own API keys) are billed by those providers, not by us.</p>
+    <summary>Is DRAVIX AI really free?<svg class="chev"><use href="#i-chev"/></svg></summary>
+    <div class="faq-body"><p>Yes — the app itself is free with no account required for local use. Cloud model providers (like your own API keys) are billed by those providers, not by us.</p></div>
   </details>
   <details class="reveal">
-    <summary>Does it work offline?</summary>
-    <p>Mostly. Voice dictation (Whisper) runs fully offline, and you can plug in local models. Cloud AI providers obviously need internet — your choice which backend to use.</p>
+    <summary>Does it work offline?<svg class="chev"><use href="#i-chev"/></svg></summary>
+    <div class="faq-body"><p>Mostly. Voice dictation (Whisper) runs fully offline, and you can plug in local models. Cloud AI providers obviously need internet — your choice which backend to use.</p></div>
   </details>
   <details class="reveal">
-    <summary>Which AI models can I use?</summary>
-    <p>DRAVIX AI is model-agnostic. Add API keys for supported providers in Settings, or point it at a local model server (Ollama, LM Studio, etc.). The agent layer is the same either way.</p>
+    <summary>Which AI models can I use?<svg class="chev"><use href="#i-chev"/></svg></summary>
+    <div class="faq-body"><p>DRAVIX AI is model-agnostic. Add API keys for supported providers in Settings, or point it at a local model server (Ollama, LM Studio, etc.). The agent layer is the same either way.</p></div>
   </details>
   <details class="reveal">
-    <summary>How does voice dictation work?</summary>
-    <p>Click the mic, speak naturally — audio is captured at 16 kHz and transcribed locally by Whisper (ggml-small, bundled in the installer). It auto-detects your language among 99 supported ones. No cloud, no limits.</p>
+    <summary>How does voice dictation work?<svg class="chev"><use href="#i-chev"/></svg></summary>
+    <div class="faq-body"><p>Click the mic, speak naturally — audio is captured at 16 kHz and transcribed locally by Whisper (ggml-small, bundled in the installer). It auto-detects your language among 99 supported ones. No cloud, no limits.</p></div>
   </details>
   <details class="reveal">
-    <summary>How do updates work?</summary>
-    <p>DRAVIX AI checks for new versions automatically. When one is available you'll get an "Install version X?" prompt — click Install and it downloads, verifies, and relaunches silently. You can also grab the latest installer anytime from the Download page.</p>
+    <summary>How do updates work?<svg class="chev"><use href="#i-chev"/></svg></summary>
+    <div class="faq-body"><p>DRAVIX AI checks for new versions automatically. When one is available you'll get an "Install version X?" prompt — click Install and it downloads, verifies, and relaunches silently. You can also grab the latest installer anytime from the Download page.</p></div>
   </details>
   <details class="reveal">
-    <summary>Where does my data go?</summary>
-    <p>Project files and prompts stay on your machine. The optional auth server only handles sign-in — your code is never uploaded. Local models keep everything 100% offline.</p>
+    <summary>Where does my data go?<svg class="chev"><use href="#i-chev"/></svg></summary>
+    <div class="faq-body"><p>Project files and prompts stay on your machine. The optional auth server only handles sign-in — your code is never uploaded. Local models keep everything 100% offline.</p></div>
   </details>
   <details class="reveal">
-    <summary>macOS / Linux support?</summary>
-    <p>Windows is available now. macOS and Linux builds are in the pipeline — watch the Download page or the GitHub repo for announcements.</p>
+    <summary>macOS / Linux support?<svg class="chev"><use href="#i-chev"/></svg></summary>
+    <div class="faq-body"><p>Windows is available now. macOS and Linux builds are in the pipeline — watch the Download page or the GitHub repo for announcements.</p></div>
   </details>
   <details class="reveal">
-    <summary>Is it safe to install?</summary>
-    <p>Every release is code-signed and SHA-256 hashed — the hash is published on the Download page. The installer is built from scratch on our pipeline; no bundled third-party installers beyond documented dependencies.</p>
+    <summary>Is it safe to install?<svg class="chev"><use href="#i-chev"/></svg></summary>
+    <div class="faq-body"><p>Every release is code-signed and SHA-256 hashed — the hash is published on the Download page. The installer is built on our own pipeline with no bundled third-party installers beyond documented dependencies.</p></div>
   </details>
 </section>
 

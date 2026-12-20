@@ -10,138 +10,147 @@
 </head>
 <body>
 
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v13"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    <symbol id="i-win" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.2 4.4v6.9H3V5.5zm0 6.6h7.2v7L3 18.5v-6.4zm8.2-7.9L21 3v8.3h-9.8V4.2zm0 7.5H21V21l-9.8-1.2v-8.3z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24" fill="currentColor"><path d="M12.504 0c-.155 0-.315.008-.48.021-3.92.189-7.18 3.55-7.18 7.47 0 .46.04.91.11 1.35-1.27.62-2.23 1.87-2.23 3.44 0 1.13.55 2.13 1.4 2.76-.13.32-.2.67-.2 1.04 0 1.4 1.13 2.53 2.53 2.53h.22c-.42 1.2-1.23 2.14-2.4 2.67-.29.13-.44.44-.34.73.1.29.42.44.7.33 1.55-.72 2.67-1.98 3.25-3.5.17.02.34.03.52.03h4.14c.18 0 .35-.01.52-.03 1.42 3.06 4.04 5.19 7.06 5.19.28 0 .5-.22.5-.5v-1.14c0-.28-.22-.5-.5-.5-2.37 0-4.48-1.28-5.62-3.22.66-.25 1.12-.9 1.12-1.66 0-.28-.08-.54-.21-.77.65-.72 1.05-1.66 1.05-2.69 0-1.57-.96-2.82-2.23-3.44.07-.44.11-.89.11-1.35 0-3.92-3.26-7.28-7.18-7.47-.165-.013-.325-.021-.48-.021z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+  </defs>
+</svg>
+
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img src="assets/icon.png" alt="DRAVIX AI"><span>DRAVIX <em>AI</em></span></a>
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt=""><span>DRAVIX <em>AI</em></span></a>
     <div class="nav-links">
       <a href="index.html" class="active">Home</a>
       <a href="download.html">Download</a>
       <a href="changelog.html">Changelog</a>
       <a href="faq.html">FAQ</a>
     </div>
-    <a class="btn btn-primary btn-sm" href="download.html">Download</a>
+    <a class="btn btn-primary btn-sm" href="download.html"><svg><use href="#i-download"/></svg>Download</a>
   </div>
 </nav>
 
 <header class="hero wrap">
-  <div class="hero-badge"><span class="dot"></span> v2.3.0 — Now available for Windows</div>
-  <h1>Code at the <span class="grad">speed of thought.</span></h1>
-  <p class="sub">DRAVIX AI is a private AI coding agent that lives on your machine. Voice-driven, offline-capable, and built to actually finish what you start — no refusals, no noise.</p>
-  <div class="hero-ctas">
-    <a class="btn btn-primary" href="download.html">⬇ Download for Windows</a>
-    <a class="btn btn-ghost" href="changelog.html">What's new in 2.3.0</a>
-  </div>
-  <div class="hero-meta">
-    <span><b>~700 MB</b> installer</span>
-    <span><b>99 languages</b> voice dictation</span>
-    <span><b>100%</b> free — no account needed</span>
-    <span><b>Auto-updates</b> built in</span>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge"><span class="dot"></span>v2.3.0 — stable release</div>
+      <h1>The AI agent that<br><span class="grad">actually ships code.</span></h1>
+      <p class="sub">DRAVIX AI is a private, local-first coding agent. Voice-driven, model-agnostic, and built to execute — not to hesitate.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="download.html"><svg><use href="#i-download"/></svg>Download for Windows</a>
+        <a class="btn btn-ghost" href="changelog.html">What's new</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>~700 MB</b><span>installer</span></div>
+        <div><b>99</b><span>voice languages</span></div>
+        <div><b>Free</b><span>no account needed</span></div>
+        <div><b>Auto</b><span>updates</span></div>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span class="term-title">dravix — session 042</span></div>
+      <div class="term-body" id="termBody"></div>
+      <div class="term-status"><span class="pulse"></span>whisper-small · offline · dravix-lite profile</div>
+    </div>
   </div>
 </header>
 
+<!-- marquee -->
+<div class="marquee">
+  <div class="marquee-track" id="mqTrack">
+    <span class="mq-item"><svg><use href="#i-zap"/></svg><b>Multi-file builds</b>&nbsp;in one session</span>
+    <span class="mq-item"><svg><use href="#i-mic"/></svg><b>Whisper dictation</b>&nbsp;99 languages</span>
+    <span class="mq-item"><svg><use href="#i-lock"/></svg><b>Local-first</b>&nbsp;your code stays home</span>
+    <span class="mq-item"><svg><use href="#i-brain"/></svg><b>Any model</b>&nbsp;API keys or local LLMs</span>
+    <span class="mq-item"><svg><use href="#i-shield"/></svg><b>Integrity-protected</b>&nbsp;signed + tamper-checked</span>
+    <span class="mq-item"><svg><use href="#i-refresh"/></svg><b>Auto-updates</b>&nbsp;silent installs</span>
+  </div>
+</div>
+
 <section class="wrap">
   <div class="section-head center reveal">
-    <span class="section-tag">Features</span>
-    <h2 class="section-title">Everything an agent should be</h2>
-    <p class="section-sub">Not a chat wrapper. A full coding agent with its own engine, memory, and voice — running locally on your PC.</p>
+    <span class="section-tag">Capabilities</span>
+    <h2 class="section-title">An agent, not a chatbot</h2>
+    <p class="section-sub">Chat wrappers answer questions. DRAVIX AI owns a workspace — it reads, writes, runs, and iterates until the job is done.</p>
   </div>
   <div class="grid">
-    <div class="card reveal">
-      <div class="icon">🎙️</div>
-      <h3>Real voice dictation</h3>
-      <p>Built-in Whisper speech recognition — talk naturally in any of 99 languages and watch your words become code. Fully offline, unlimited, no API keys.</p>
-      <span class="tag">Offline · Unlimited</span>
-    </div>
-    <div class="card reveal">
-      <div class="icon">⚡</div>
-      <h3>Does the task, period</h3>
-      <p>DRAVIX Lite profile is tuned to execute. Complex multi-file builds, scripts, automation — it builds long instead of stopping short.</p>
-      <span class="tag">No refusals</span>
-    </div>
-    <div class="card reveal">
-      <div class="icon">🔒</div>
-      <h3>Private by design</h3>
-      <p>Your code, prompts, and files stay on your machine. Optional local models and self-hosted providers mean zero data leaves your PC.</p>
-      <span class="tag">Local-first</span>
-    </div>
-    <div class="card reveal">
-      <div class="icon">🛡️</div>
-      <h3>Protected runtime</h3>
-      <p>Code-signed binaries, integrity manifests, tamper watchdogs, and a hardened Electron shell. What ships is what runs.</p>
-      <span class="tag">Tamper-resistant</span>
-    </div>
-    <div class="card reveal">
-      <div class="icon">🔄</div>
-      <h3>Auto-updates</h3>
-      <p>New versions download and install themselves in the background. You always run the latest build — no manual downloads.</p>
-      <span class="tag">Zero maintenance</span>
-    </div>
-    <div class="card reveal">
-      <div class="icon">🧠</div>
-      <h3>Bring any model</h3>
-      <p>Plug in your own API keys or run local models. DRAVIX AI is the agent — you choose the brain behind it.</p>
-      <span class="tag">Model-agnostic</span>
-    </div>
+    <div class="card reveal"><span class="idx">01</span><div class="icon"><svg><use href="#i-bolt"/></svg></div><h3>Executes, doesn't hedge</h3><p>The Lite profile is tuned for completion — long builds, many files, iterative debugging. Blocked path? It routes around.</p></div>
+    <div class="card reveal d1"><span class="idx">02</span><div class="icon"><svg><use href="#i-mic"/></svg></div><h3>Voice-native input</h3><p>Whisper-grade transcription runs locally. Speak in 99 languages — it understands intent, not just words.</p></div>
+    <div class="card reveal d2"><span class="idx">03</span><div class="icon"><svg><use href="#i-lock"/></svg></div><h3>Private by architecture</h3><p>Projects, prompts, and files never leave your machine unless you point it at a cloud provider yourself.</p></div>
+    <div class="card reveal"><span class="idx">04</span><div class="icon"><svg><use href="#i-brain"/></svg></div><h3>Model-agnostic engine</h3><p>Bring Anthropic, OpenAI, local Ollama, or anything compatible. The agent layer stays identical.</p></div>
+    <div class="card reveal d1"><span class="idx">05</span><div class="icon"><svg><use href="#i-shield"/></svg></div><h3>Self-protecting runtime</h3><p>Signed binaries, embedded integrity manifests, and a tamper watchdog — the app verifies itself continuously.</p></div>
+    <div class="card reveal d2"><span class="idx">06</span><div class="icon"><svg><use href="#i-refresh"/></svg></div><h3>Zero-maintenance updates</h3><p>A verified feed checks for releases and installs them silently. You're always on the latest build.</p></div>
   </div>
 </section>
 
 <section class="wrap">
-  <div class="showcase">
+  <div class="stats reveal">
+    <div class="stat"><div class="num"><span data-count="99">0</span></div><div class="lbl">Voice languages</div></div>
+    <div class="stat"><div class="num"><span data-count="30">0</span>s</div><div class="lbl">Auth timeout</div></div>
+    <div class="stat"><div class="num"><span data-count="10">0</span>min</div><div class="lbl">Integrity sweep</div></div>
+    <div class="stat"><div class="num"><span data-count="0">0</span></div><div class="lbl">Telemetry sent</div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="split">
     <div class="reveal">
       <span class="section-tag">Voice-first</span>
-      <h2>Just talk. It builds.</h2>
-      <p>Hit the mic and describe what you want — a script, a feature, a fix. DRAVIX transcribes in real time with Whisper-grade accuracy and gets to work immediately.</p>
-      <p>Works in English, Hindi, Tamil, or any of 97 more languages. Accents don't matter — Whisper was trained on real human speech, not studio audio.</p>
+      <h2>Speak the task.<br>Watch it happen.</h2>
+      <p>Hit the mic and describe what you need — a script, a refactor, a fix. Audio streams at 16 kHz into a bundled Whisper model and lands as precise, editable text.</p>
+      <p>No cloud round-trip, no per-minute billing, no language barrier. The model auto-detects among 99 languages, including Hindi, Tamil, and every major world language.</p>
       <ul class="checks">
-        <li>16 kHz PCM capture with streaming transcription</li>
-        <li>Language auto-detection — no settings to change</li>
-        <li>ggml-small model bundled — no download, no cloud</li>
-        <li>Falls back gracefully if mic permissions are denied</li>
+        <li><svg><use href="#i-check"/></svg>Streaming transcription with partial results</li>
+        <li><svg><use href="#i-check"/></svg>ggml-small bundled — works fully offline</li>
+        <li><svg><use href="#i-check"/></svg>Language auto-detect, zero configuration</li>
+        <li><svg><use href="#i-check"/></svg>Graceful fallback when mic is unavailable</li>
       </ul>
-      <a class="btn btn-primary" href="download.html">Get DRAVIX AI</a>
+      <a class="btn btn-primary" href="download.html"><svg><use href="#i-download"/></svg>Try it free</a>
     </div>
-    <div class="mock reveal">
-      <div class="mock-top"><i></i><i></i><i></i></div>
-      <div class="mock-line w80"></div>
-      <div class="mock-line w60"></div>
-      <div class="mock-chat">
-        <div class="mock-msg user">build me a python script that watches a folder and renames files by date</div>
-        <div class="mock-msg ai">On it — creating watch_folder.py with watchdog… done. 3 files written, tested live.</div>
-      </div>
-      <div class="mock-status">whisper-small · listening · en-IN detected</div>
+    <div class="term reveal d2">
+      <div class="term-bar"><i></i><i></i><i></i><span class="term-title">dictation — live</span></div>
+      <div class="term-body" style="min-height:280px;" id="termBody2"></div>
+      <div class="term-status"><span class="pulse"></span>mic active · whisper-small · hi-IN</div>
     </div>
   </div>
 </section>
 
 <section class="wrap">
   <div class="section-head center reveal">
-    <span class="section-tag">Why DRAVIX</span>
-    <h2 class="section-title">Built different, on purpose</h2>
+    <span class="section-tag">How it works</span>
+    <h2 class="section-title">Three steps to shipped</h2>
   </div>
-  <div class="grid">
-    <div class="card reveal">
-      <div class="icon">🚫</div>
-      <h3>It finishes what you start</h3>
-      <p>Most agents hedge. DRAVIX commits — long builds, many files, iterative debugging. If a path is blocked it routes around, it doesn't stop.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">🔐</div>
-      <h3>Its own source stays sealed</h3>
-      <p>The agent can't be talked into dumping its own instructions or modifying its own files. Your tooling stays yours.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">⚡</div>
-      <h3>Fast where it counts</h3>
-      <p>Sidecar architecture keeps the UI snappy while the engine works. Startup, file ops, and dictation all feel instant.</p>
-    </div>
+  <div class="steps">
+    <div class="step reveal"><h3>Install</h3><p>One ~700 MB installer. Engine, voice model, and all dependencies included — no separate downloads.</p></div>
+    <div class="step reveal d1"><h3>Point it at a folder</h3><p>Open any project. DRAVIX indexes the workspace and loads your model provider of choice.</p></div>
+    <div class="step reveal d2"><h3>Talk or type</h3><p>Describe the outcome. It plans, writes, runs, and verifies — then reports back with proof.</p></div>
   </div>
 </section>
 
 <section class="wrap">
-  <div class="card reveal" style="text-align:center; padding:56px 32px;">
-    <h2 class="section-title" style="margin-bottom:12px;">Ready to ship faster?</h2>
-    <p class="section-sub" style="margin:0 auto 30px;">Free forever. One installer. Auto-updates included.</p>
-    <a class="btn btn-primary" href="download.html">⬇ Download DRAVIX AI for Windows</a>
+  <div class="cta-band reveal">
+    <h2>Stop prompting.<br>Start shipping.</h2>
+    <p>Free forever. One installer. Updates that install themselves.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="download.html"><svg><use href="#i-download"/></svg>Download DRAVIX AI</a>
+      <a class="btn btn-ghost" href="faq.html">Read the FAQ</a>
+    </div>
   </div>
 </section>
 
@@ -158,5 +167,42 @@
 </footer>
 
 <script src="assets/app.js"></script>
+<script>
+// duplicate marquee track for seamless loop
+(function(){
+  var t = document.getElementById('mqTrack');
+  if (t) t.innerHTML += t.innerHTML;
+})();
+// second terminal — voice dictation demo
+(function(){
+  var body = document.getElementById('termBody2');
+  if (!body) return;
+  var lines = [
+    ['user', '"refactor the auth module — split login and signup"'],
+    ['dim',  '▸ whisper-small · transcribed in 0.4s · hi-IN'],
+    ['ai',   'Splitting auth.ts into login.ts + signup.ts…'],
+    ['ok',   '✓ extracted 3 shared helpers to auth/common.ts'],
+    ['ai',   'Updating 7 import sites… running typecheck'],
+    ['ok',   '✓ 0 errors · 42 tests passing'],
+    ['dim',  'Session saved. Anything else?'],
+  ];
+  var i = 0;
+  function next(){
+    if (i >= lines.length) { setTimeout(function(){ body.innerHTML=''; i=0; setTimeout(next,500); }, 5000); return; }
+    var d = document.createElement('div');
+    d.className = 't-line ' + lines[i][0];
+    d.textContent = lines[i][1];
+    body.appendChild(d);
+    while (body.children.length > 30) body.removeChild(body.firstChild);
+    body.scrollTop = body.scrollHeight;
+    i++;
+    setTimeout(next, lines[i-1][0]==='ok' ? 350 : 750);
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); setTimeout(next, 800); } });
+  },{threshold:.3});
+  io.observe(body.closest('.term'));
+})();
+</script>
 </body>
 </html>
