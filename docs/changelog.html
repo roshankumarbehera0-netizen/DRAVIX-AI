@@ -38,9 +38,20 @@
 <section class="wrap" style="padding-top:24px; max-width:720px;">
   <div class="release reveal">
     <div class="release-head">
+      <h3>v3.0.2</h3>
+      <span class="date">December 21, 2026</span>
+      <span class="badge">Latest</span>
+    </div>
+    <ul>
+      <li><b>WARP reliability</b> — auto-connect now retries up to 3 times (the tunnel can still be starting right after login), and a notification tells you when the one-time Windows approval prompt for the WARP install is coming.</li>
+      <li><b>Provider-block clarity</b> — "Provider blocked the response" on free models is the upstream safety filter reacting to the abliterated/jailbreak persona being enabled. Toggle it off in the app and free models answer normally again.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
       <h3>v3.0.1</h3>
       <span class="date">December 20, 2026</span>
-      <span class="badge">Latest</span>
     </div>
     <ul>
       <li><b>Auth server fix</b> — WARP no longer carries login traffic. If the tunnel was up, it's dropped before the login page and restored right after authentication, so VPN egress can't break sign-in.</li>
