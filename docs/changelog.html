@@ -38,9 +38,20 @@
 <section class="wrap" style="padding-top:24px; max-width:720px;">
   <div class="release reveal">
     <div class="release-head">
-      <h3>v3.0.5</h3>
+      <h3>v3.0.6</h3>
       <span class="date">December 24, 2026</span>
       <span class="badge">Latest</span>
+    </div>
+    <ul>
+      <li><b>File attachment fix</b> — attaching files no longer fails with a generic "IPC handler failed". Picker, read, save, and open-path calls now surface the real reason (size limit, unreadable file, lost selection) and log the underlying cause for diagnosis.</li>
+      <li><b>Translation crash guard</b> — native dialogs can no longer crash on a missing translation key.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v3.0.5</h3>
+      <span class="date">December 24, 2026</span>
     </div>
     <ul>
       <li><b>Overload auto-fallback</b> — when a free model answers "inference service is overloaded" or any 5xx, the request is now transparently rerouted to the backup provider instead of showing an error. Overload, invalid-model, and free-limit failures all fall back the same way; the cooldown is only armed for real quota exhaustion.</li>
