@@ -38,9 +38,19 @@
 <section class="wrap" style="padding-top:24px; max-width:720px;">
   <div class="release reveal">
     <div class="release-head">
-      <h3>v3.0.4</h3>
+      <h3>v3.0.5</h3>
       <span class="date">December 24, 2026</span>
       <span class="badge">Latest</span>
+    </div>
+    <ul>
+      <li><b>Overload auto-fallback</b> — when a free model answers "inference service is overloaded" or any 5xx, the request is now transparently rerouted to the backup provider instead of showing an error. Overload, invalid-model, and free-limit failures all fall back the same way; the cooldown is only armed for real quota exhaustion.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v3.0.4</h3>
+      <span class="date">December 24, 2026</span>
     </div>
     <ul>
       <li><b>Overload resilience</b> — provider-side "inference service is overloaded" / 5xx failures now retry for up to 10 minutes with capped backoff instead of erroring out after ~84 seconds. Free-tier congestion rides out silently in the background.</li>

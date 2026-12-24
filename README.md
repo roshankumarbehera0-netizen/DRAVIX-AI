@@ -29,3 +29,13 @@ https://roshankumarbehera0-netizen.github.io/DRAVIX-AI/
 
 When a new installer ships, update the SHA-256 shown on `download.html`
 (run `Get-FileHash DRAVIX-AI-Setup-x64.exe -Algorithm SHA256` in PowerShell).
+
+---
+
+> **DO NOT INCLUDE IN THE EXE / APP BUILD**
+>
+> This folder contains ONLY the marketing website source (GitHub Pages site).
+> It is NOT part of the DRAVIX AI application. The Electron build
+> (`packages/desktop`) only bundles `out/` and `resources/` — this folder
+> is never packaged into the installer. Do not import, reference, or ship
+> anything from here inside the app.
