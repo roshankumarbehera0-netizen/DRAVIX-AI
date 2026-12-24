@@ -38,9 +38,19 @@
 <section class="wrap" style="padding-top:24px; max-width:720px;">
   <div class="release reveal">
     <div class="release-head">
+      <h3>v3.0.4</h3>
+      <span class="date">December 24, 2026</span>
+      <span class="badge">Latest</span>
+    </div>
+    <ul>
+      <li><b>Overload resilience</b> — provider-side "inference service is overloaded" / 5xx failures now retry for up to 10 minutes with capped backoff instead of erroring out after ~84 seconds. Free-tier congestion rides out silently in the background.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
       <h3>v3.0.3</h3>
       <span class="date">December 23, 2026</span>
-      <span class="badge">Latest</span>
     </div>
     <ul>
       <li><b>TB Bench Auto JB profile</b> — new built-in instruction set in the Auto JB picker (engineering, security research, and creative writing bench persona).</li>
