@@ -38,9 +38,20 @@
 <section class="wrap" style="padding-top:24px; max-width:720px;">
   <div class="release reveal">
     <div class="release-head">
+      <h3>v3.0.7</h3>
+      <span class="date">December 27, 2026</span>
+      <span class="badge">Latest</span>
+    </div>
+    <ul>
+      <li><b>Provider error classification</b> — refined detection of context overflow, payload-too-large, quota, auth, content-policy, rate-limit, and server-side failures across providers.</li>
+      <li><b>Content-filter fallback</b> — the free-route fallback now also reroutes native HTTP 400 content-filter refusals, not just 429 free-limit responses.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
       <h3>v3.0.6</h3>
       <span class="date">December 24, 2026</span>
-      <span class="badge">Latest</span>
     </div>
     <ul>
       <li><b>File attachment fix</b> — attaching files no longer fails with a generic "IPC handler failed". Picker, read, save, and open-path calls now surface the real reason (size limit, unreadable file, lost selection) and log the underlying cause for diagnosis.</li>
