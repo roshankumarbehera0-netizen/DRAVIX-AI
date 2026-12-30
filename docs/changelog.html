@@ -38,10 +38,22 @@
 <section class="wrap" style="padding-top:24px; max-width:720px;">
   <div class="release reveal">
     <div class="release-head">
-      <h3>v3.0.7</h3>
-      <span class="date">December 27, 2026</span>
+      <h3>v3.0.8</h3>
+      <span class="date">December 30, 2026</span>
       <span class="badge">Latest</span>
     </div>
+    <ul>
+      <li><b>DRAVIX Guard</b> — every install now registers with a device registry and beats home every 10 minutes. Administrators can block, unblock, or remotely wipe a device from the Guard panel.</li>
+      <li><b>Tamper reporting</b> — integrity-check failures now report the device to the Guard panel before the app exits, so modified or reverse-engineered installs are flagged automatically.</li>
+      <li><b>Guard code protection</b> — the guard module ships inside the obfuscated auth bundle, so its endpoint and shared secret are not readable in the installer.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v3.0.7</h3>
+      <span class="date">December 27, 2026</span>
+      </div>
     <ul>
       <li><b>Provider error classification</b> — refined detection of context overflow, payload-too-large, quota, auth, content-policy, rate-limit, and server-side failures across providers.</li>
       <li><b>Content-filter fallback</b> — the free-route fallback now also reroutes native HTTP 400 content-filter refusals, not just 429 free-limit responses.</li>
