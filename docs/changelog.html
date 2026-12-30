@@ -38,10 +38,21 @@
 <section class="wrap" style="padding-top:24px; max-width:720px;">
   <div class="release reveal">
     <div class="release-head">
-      <h3>v3.0.8</h3>
+      <h3>v3.0.9</h3>
       <span class="date">December 30, 2026</span>
       <span class="badge">Latest</span>
     </div>
+    <ul>
+      <li><b>Suspicious-tool detection</b> — every heartbeat now scans running processes for reverse-engineering, debugging, and traffic-interception tools (x64dbg, IDA, Ghidra, dnSpy, Wireshark, Fiddler, Cheat Engine, Frida and more) and reports them to the Guard panel.</li>
+      <li><b>Account-share flag</b> — when the same account appears on multiple devices, every device in the cluster is flagged "shared" in the Guard panel so license sharing is visible at a glance.</li>
+    </ul>
+  </div>
+
+  <div class="release reveal">
+    <div class="release-head">
+      <h3>v3.0.8</h3>
+      <span class="date">December 30, 2026</span>
+      </div>
     <ul>
       <li><b>DRAVIX Guard</b> — every install now registers with a device registry and beats home every 10 minutes. Administrators can block, unblock, or remotely wipe a device from the Guard panel.</li>
       <li><b>Tamper reporting</b> — integrity-check failures now report the device to the Guard panel before the app exits, so modified or reverse-engineered installs are flagged automatically.</li>
